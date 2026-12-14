@@ -193,7 +193,7 @@
         return [tb(t[0], 'theme ' + t[0], theme === t[0] ? 'on' : 'ghost'), '<span class="swatch" style="background:' + t[2] + '"></span>' + t[1]];
       })));
     },
-    desk: function () { out('<p class="dim">opening the desk…</p>'); setTimeout(function () { location.href = 'desk/'; }, reduce ? 0 : 350); },
+    desk: function () { out('<p class="dim">opening the desk…</p>'); setTimeout(function () { location.href = '../desk/'; }, reduce ? 0 : 350); },
     clear: function () { log.innerHTML = ''; },
     cookies: function () { out('<p><span class="warn">cookie policy:</span> zero cookies. I just count heads, not names.</p><p class="dim">visits are tallied in your own browser only. analytics are cookie-free.</p>'); },
     // hidden commands
