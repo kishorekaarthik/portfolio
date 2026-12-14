@@ -59,7 +59,7 @@ section, main { scroll-margin-top: var(--bar); }
 .proj { padding: 110px var(--pad) 90px; display: grid; gap: 56px; }
 .proj:nth-of-type(odd) { background: var(--mint); color: var(--violet); }
 .proj:nth-of-type(even) { background: var(--white); color: var(--deep); }
-.proj h2 { margin: 0; font-weight: 800; font-stretch: 75%; font-size: clamp(56px, 13vw, 210px); line-height: .82; letter-spacing: -.05em; }
+.proj h2 { margin: 0; font-weight: 800; font-stretch: 100%; font-size: clamp(48px, 10.5vw, 170px); line-height: .95; letter-spacing: -.035em; }
 .proj .cols { display: grid; grid-template-columns: 1.1fr 1fr 1fr; gap: clamp(20px, 4vw, 60px); align-items: end; }
 .proj .lede { font-size: clamp(20px, 2vw, 28px); line-height: 1.25; font-weight: 600; margin: 0; max-width: 26ch; }
 .proj ul { list-style: none; margin: 0; padding: 0; font-size: 17px; line-height: 1.45; }
