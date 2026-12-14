@@ -1,6 +1,68 @@
-// Poster home page behaviour: contact link (plus, in later parts, visit line, cookie note, intro, motion).
+// Poster home page behaviour: visit line, cookie note, contact link, hash landing (intro and motion follow).
 (function () {
   'use strict';
+
+  // ---------- storage that never throws (privacy modes can block it) ----------
+  function safe(kind) {
+    return {
+      get: function (k) { try { return window[kind].getItem(k); } catch (e) { return null; } },
+      set: function (k, v) { try { window[kind].setItem(k, v); } catch (e) { } }
+    };
+  }
+  var store = safe('localStorage'), session = safe('sessionStorage');
+
+  // ---------- visit line: same count and keys as the terminal and desk ----------
+  var LINES = {
+    1: 'oh hey, a new face. scroll down, it doesn’t bite.',
+    2: 'welcome back. are you a recruiter or just a fan of canteen coffee?',
+    3: 'okay, this is becoming a habit. same time tomorrow?',
+    4: 'you now know this site better than my mom does.',
+    5: 'high five. that’s officially a streak.',
+    6: 'you’re either hiring me or auditing me. either way, hi.',
+    7: 'lucky number seven. feeling lucky enough to say hello?',
+    8: 'I should start charging rent for this browser tab.',
+    9: 'my threat model now lists you as “suspiciously interested”.',
+    10: 'double digits. that’s a filter coffee on me.',
+    11: 'you’re a regular now. your usual table is ready.'
+  };
+  function visitLine() {
+    var box = document.getElementById('visit');
+    if (!box) return;
+    var v = parseInt(store.get('kk-visits'), 10) || 0;
+    if (!session.get('kk-visits')) {
+      v += 1;
+      store.set('kk-visits', String(v));
+      session.set('kk-visits', '1');
+      store.set('kk-term-last', new Date().toString().slice(0, 21));
+    }
+    if (v < 1) v = 1;
+    var b = document.createElement('b'), t = document.createElement('span');
+    b.textContent = '#' + v;
+    t.textContent = LINES[v] || 'at this point you’re basically part of the furniture.';
+    if (v >= 3) {
+      var a = document.createElement('a');
+      a.href = '#contact'; a.textContent = 'Say hi';
+      t.appendChild(document.createTextNode(' ')); t.appendChild(a);
+    }
+    box.appendChild(b); box.appendChild(t);
+  }
+  visitLine();
+
+  // ---------- cookie note: once per visitor, shared with the terminal and desk ----------
+  var ck = document.getElementById('cookie');
+  function closeCookie() { ck.hidden = true; store.set('kk-cookie-note', '1'); }
+  if (ck) {
+    if (!store.get('kk-cookie-note')) ck.hidden = false;
+    document.getElementById('cok').addEventListener('click', closeCookie);
+    document.getElementById('ccof').addEventListener('click', function () {
+      store.set('kk-cookie-note', '1');
+      document.getElementById('cmsg').textContent = 'Excellent taste. Filter coffee it is. Still no cookies though.';
+      var acts = document.getElementById('cacts');
+      acts.innerHTML = '<button type="button">Close</button>';
+      acts.firstChild.addEventListener('click', closeCookie);
+      acts.firstChild.focus();
+    });
+  }
 
   // ---------- contact: same pre-filled email as the terminal; the address is assembled here, not in the HTML ----------
   var ADDR = ['skishorekaarthik', 'gmail.com'].join('@');
