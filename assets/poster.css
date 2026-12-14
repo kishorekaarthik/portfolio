@@ -45,9 +45,8 @@ section, main { scroll-margin-top: var(--bar); }
 .name span { display: block; white-space: nowrap; }
 .name .n1 { color: var(--mint); }
 .name .n2 { color: var(--white); text-align: right; }
-.tag { max-width: 34ch; }
-.tag p { margin: 0; font-size: clamp(22px, 3vw, 40px); line-height: 1.2; font-weight: 600; }
-.tag p.sub { font-size: 17px; font-weight: 400; margin-top: 18px; line-height: 1.45; }
+.tag p { margin: 0; max-width: 24ch; font-size: clamp(22px, 3vw, 40px); line-height: 1.2; font-weight: 600; }
+.tag p.sub { max-width: 46ch; font-size: 17px; font-weight: 400; margin-top: 18px; line-height: 1.45; }
 
 /* visit line: bottom left of the hero */
 .visit { position: absolute; left: var(--pad); bottom: 26px; margin: 0; display: flex; align-items: baseline; gap: 14px; max-width: min(560px, calc(100vw - 2 * var(--pad))); }
@@ -105,6 +104,26 @@ section, main { scroll-margin-top: var(--bar); }
 .intro .cur { display: inline-block; width: .08em; height: .8em; background: currentColor; margin-left: .04em; vertical-align: -.05em; animation: blink 1s steps(1) infinite; }
 .intro .skip { position: absolute; bottom: 22px; font-size: 14px; opacity: .8; }
 @keyframes blink { 50% { opacity: 0; } }
+
+/* ---------- motion: only with JS on and motion allowed (html.js:not(.calm)) ---------- */
+/* 1. hero: sticky for about two screens; the name splits apart as you scroll and the tagline appears */
+html.js:not(.calm) .hero { height: 220vh; }
+html.js:not(.calm) .hero-stick { position: sticky; top: 0; height: 100vh; min-height: 0; overflow: hidden; padding: 0 var(--pad); align-content: center; gap: 0; }
+html.js:not(.calm) .name span { will-change: transform; }
+html.js:not(.calm) .tag { position: absolute; inset: 0; margin: auto; padding: 0 var(--pad); height: max-content; text-align: center; opacity: 0; pointer-events: none; }
+html.js:not(.calm) .tag p { margin-left: auto; margin-right: auto; }
+
+/* 2. project titles: letters rise in, line by line, once */
+.ln { display: inline-block; overflow: hidden; padding-bottom: .12em; margin-bottom: -.12em; vertical-align: top; }
+.ch { display: inline-block; }
+html.js:not(.calm) .proj .ch { transform: translateY(110%); transition: transform .7s cubic-bezier(.2, .8, .2, 1); transition-delay: calc(var(--i) * 28ms); }
+html.js:not(.calm) .proj.in .ch { transform: none; }
+
+/* 3. the lede, facts and number slide in just after the title */
+html.js:not(.calm) .proj .cols > * { opacity: 0; transform: translateY(24px); transition: opacity .6s ease, transform .6s cubic-bezier(.2, .8, .2, 1); }
+html.js:not(.calm) .proj.in .cols > * { opacity: 1; transform: none; }
+html.js:not(.calm) .proj.in .cols > :nth-child(2) { transition-delay: .12s; }
+html.js:not(.calm) .proj.in .cols > :nth-child(3) { transition-delay: .24s; }
 
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 

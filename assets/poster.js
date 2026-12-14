@@ -114,9 +114,71 @@
   }
   playIntro();
 
+  // ---------- motion: name split, title letters, count-up (none of it with reduced motion) ----------
+  var calm = root.classList.contains('calm');
+
+  // Wrap each line of a title in .ln and each letter in .ch; the h2 keeps its aria-label.
+  function split(el) {
+    var i = 0;
+    if (!el.hasAttribute('aria-label')) el.setAttribute('aria-label', el.textContent.replace(/\s+/g, ' ').trim());
+    el.innerHTML = el.innerHTML.split(/<br\s*\/?>/i).map(function (line) {
+      return '<span class="ln" aria-hidden="true">' + line.trim().split('').map(function (c) {
+        return '<span class="ch" style="--i:' + (i++) + '">' + (c === ' ' ? '&nbsp;' : c) + '</span>';
+      }).join('') + '</span>';
+    }).join('<br>');
+  }
+
+  function countUp(big) {
+    var node = big.firstChild, raw = node.nodeValue, target = parseInt(raw, 10), suffix = raw.replace(/^\d+/, '');
+    var t0 = performance.now();
+    (function f(now) {
+      var t = Math.min(1, (now - t0) / 1100), e = 1 - Math.pow(1 - t, 3);
+      node.nodeValue = Math.round(target * e) + suffix;
+      if (t < 1) requestAnimationFrame(f);
+    })(t0);
+  }
+
+  if (!calm && 'IntersectionObserver' in window) {
+    var projs = [].slice.call(document.querySelectorAll('section.proj'));
+    projs.forEach(function (s) { split(s.querySelector('h2')); });
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        e.target.classList.add('in');
+        var big = e.target.querySelector('.big');
+        if (big) countUp(big);
+        io.unobserve(e.target);
+      });
+    }, { threshold: .25 });
+    projs.forEach(function (s) { io.observe(s); });
+
+    // Hero: scroll-linked, eased (smoothstep); KISHORE goes left, KAARTHIK right, the tagline fades in.
+    var hero = document.getElementById('hero'), n1 = document.getElementById('n1'), n2 = document.getElementById('n2'), tag = document.getElementById('tag');
+    var queued = false;
+    function heroFrame() {
+      queued = false;
+      var span = hero.offsetHeight - innerHeight;
+      var t = span > 0 ? Math.min(1, Math.max(0, -hero.getBoundingClientRect().top / span)) : 1;
+      var e = t * t * (3 - 2 * t);
+      n1.style.transform = 'translateX(' + (-e * 110) + 'vw)';
+      n2.style.transform = 'translateX(' + (e * 110) + 'vw)';
+      tag.style.opacity = Math.min(1, Math.max(0, (t - .35) / .4));
+      tag.style.pointerEvents = t > .6 ? 'auto' : 'none';
+    }
+    addEventListener('scroll', function () { if (!queued) { queued = true; requestAnimationFrame(heroFrame); } }, { passive: true });
+    addEventListener('resize', heroFrame);
+    heroFrame();
+  }
+
   // ---------- links into a section (#projects, old #work, #scars...): land there again once the font has loaded ----------
   function toHash() {
     var id = decodeURIComponent(location.hash.slice(1));
+    if ((id === 'about' || id === 'education') && !calm) {
+      // The tagline lives inside the sticky hero: go to where it is fully revealed.
+      var h = document.getElementById('hero');
+      scrollTo(0, h.offsetTop + h.offsetHeight - innerHeight);
+      return;
+    }
     var el = id && document.getElementById(id);
     if (el) el.scrollIntoView({ block: 'start', behavior: 'auto' });
   }
