@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<!-- psst. the flag you're after moved in with the terminal: /terminal/ (view its source) -->
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Kishore Kaarthik S, software and security engineer</title>
+  <meta name="description"
+    content="Kishore Kaarthik S, software and security engineer: three shipped projects, certifications, hackathons and résumé.">
+  <meta http-equiv="Content-Security-Policy"
+    content="default-src 'none'; script-src 'self' https://static.cloudflareinsights.com; connect-src https://cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="theme-color" content="#5b2be0">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/bricolage-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/fonts/poster-fonts.css">
+  <link rel="stylesheet" href="assets/poster.css">
+  <script src="assets/poster-boot.js"></script>
+</head>
+
+<body>
+  <!-- Hello intro (assets/poster.js): greetings, then hello, world typed, then the poster. Once per visit. -->
+  <div class="intro" id="intro" aria-hidden="true">
+    <span class="w ta">வணக்கம்</span>
+    <span class="w hi">नमस्ते</span>
+    <span class="w">hola</span>
+    <span class="w">bonjour</span>
+    <span class="w jp">こんにちは</span>
+    <span class="w hw"><span id="hw"></span><i class="cur"></i></span>
+    <span class="skip">click or press any key to skip</span>
+  </div>
+
+  <header class="strip">
+    <a class="me" href="#hero">Kishore Kaarthik S</a>
+    <nav aria-label="Sections"><a href="#projects">Work</a><a href="#record">Record</a><a href="#contact">Say hi</a></nav>
+  </header>
+
+  <section class="hero" id="hero" aria-label="Intro">
+    <div class="hero-stick">
+      <h1 class="name"><span class="n1" id="n1">KISHORE</span> <span class="n2" id="n2">KAARTHIK</span></h1>
+      <div class="tag" id="tag">
+        <span class="anchor" id="about"></span><span class="anchor" id="education"></span>
+        <p>I build software that keeps data safe, and I read every line of AI code before it runs.</p>
+        <p class="sub">CSE graduate, Rajalakshmi Engineering College, Chennai. Open to full-time software and security
+          roles.</p>
+      </div>
+      <p class="visit" id="visit" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <main id="projects">
+    <span class="anchor" id="work"></span>
+    <section class="proj">
+      <h2 aria-label="SecureDB Vault">Secure<br>DB Vault</h2>
+      <div class="cols">
+        <p class="lede">A vault for the numbers nobody should read: PAN, Aadhaar, bank accounts. Built for
+          India&rsquo;s DPDP Act 2023.</p>
+        <ul>
+          <li>Every company gets its own AES-256-GCM key, wrapped by a master key.</li>
+          <li>Postgres row-level security, so even an API bug can&rsquo;t cross tenants.</li>
+          <li>A hash-chained audit log that points at the exact edited entry.</li>
+          <li class="stack">Python, FastAPI, PostgreSQL &middot; <a href="https://github.com/kishorekaarthik/SecureDB"
+              target="_blank" rel="noopener">Code</a></li>
+        </ul>
+        <p class="big">410+<span>automated tests against a real database</span></p>
+      </div>
+    </section>
+
+    <section class="proj">
+      <h2 aria-label="CyberShield">Cyber<br>Shield</h2>
+      <div class="cols">
+        <p class="lede">Catches cyberbullying before it gets posted, not after. A research model and a Chrome
+          extension.</p>
+        <ul>
+          <li>DistilBERT reads the text, ResNet-18 the image, an emoji embedding the subtext.</li>
+          <li>Rewrites hostile posts into civil ones as you type.</li>
+          <li>Backed by a co-authored research paper.</li>
+          <li class="stack">PyTorch, Flask, Chrome MV3 &middot; <a href="https://github.com/kishorekaarthik/Cybershield"
+              target="_blank" rel="noopener">Code</a></li>
+        </ul>
+        <p class="big">6<span>kinds of abuse it tells apart</span></p>
+      </div>
+    </section>
+
+    <section class="proj">
+      <h2 aria-label="Where Is My Train">Where Is<br>My Train</h2>
+      <div class="cols">
+        <p class="lede">Send a train number on WhatsApp, get back where it is, how late it is, and your platform.</p>
+        <ul>
+          <li>Finds the run that actually reaches your station, not just today&rsquo;s.</li>
+          <li>&ldquo;About 10 min away&rdquo; and delay alerts.</li>
+          <li>Runs free on Cloudflare Workers and D1.</li>
+          <li class="stack">TypeScript, Cloudflare &middot; <a
+              href="https://github.com/kishorekaarthik/whatsapp-where-is-my-train" target="_blank"
+              rel="noopener">Code</a></li>
+        </ul>
+        <p class="big">500<span>API calls a month, and it fits</span></p>
+      </div>
+    </section>
+  </main>
+
+  <section class="rec" id="record" aria-label="Record">
+    <span class="anchor" id="scars"></span><span class="anchor" id="hackathons"></span><span class="anchor"
+      id="certs"></span><span class="anchor" id="skills"></span>
+    <div>
+      <h3>Won</h3>
+      <p>Smart India Hackathon 2025, internal round.</p>
+      <p>Hackinfinity, 24-hour build sprint.</p>
+      <p>A co-authored multimodal ML research paper.</p>
+    </div>
+    <div>
+      <h3>Certified</h3>
+      <p>Fortinet FCP Secure Networking, NSE 6, FCA Cybersecurity.</p>
+      <p>AWS Academy Graduate, Cloud Architecting.</p>
+      <p><a href="https://www.credly.com/users/kishore-kaarthik-s/badges" target="_blank" rel="noopener">Verify on
+          Credly</a></p>
+    </div>
+    <div>
+      <h3>Uses</h3>
+      <p>Java, Python, JavaScript, TypeScript, SQL, Bash.</p>
+      <p>Spring Boot, React, Flask, FastAPI, PyTorch.</p>
+      <p>PostgreSQL, MySQL, MongoDB, Docker, Splunk, Linux.</p>
+    </div>
+  </section>
+
+  <section class="hi" id="contact" aria-label="Contact">
+    <span class="anchor" id="resume"></span>
+    <a class="say" href="#contact" data-mailto>Say hi</a>
+    <p class="mail">skishorekaarthik [at] gmail [dot] com</p>
+    <p class="links">
+      <a href="https://www.linkedin.com/in/kishore-kaarthik-487853257" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://github.com/kishorekaarthik" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://wa.me/919952648241?text=Hi%20Kishore!%20I%20found%20your%20portfolio%20and%20wanted%20to%20say%20hello."
+        target="_blank" rel="noopener">WhatsApp</a>
+      <a href="https://www.instagram.com/_kishorekk_/" target="_blank" rel="noopener">Instagram</a>
+      <a href="assets/kishore_kaarthik_general_resume.pdf" download>Download résumé</a>
+    </p>
+    <footer>
+      <p>From Pennadam, where nothing ever happened.</p>
+      <p class="alt">Prefer a terminal? <a href="terminal/">Open it</a>. Or visit <a href="desk/">the old desk</a>.</p>
+    </footer>
+  </section>
+
+  <div class="cookie" id="cookie" role="dialog" aria-label="Cookie note" hidden>
+    <h2>Zero cookies.</h2>
+    <p id="cmsg">I just count heads, not names. Got actual cookies? Ship them to Pennadam.</p>
+    <div class="btns" id="cacts">
+      <button type="button" id="cok">Fair enough</button>
+      <button type="button" class="ghost" id="ccof">I prefer filter coffee</button>
+    </div>
+  </div>
+
+  <script src="assets/poster.js"></script>
+  <!-- Cloudflare Web Analytics (cookie-free visit counter) -->
+  <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js"
+    data-cf-beacon='{"token": "9ce459383b9947d784f12da9a5b646ab"}'></script>
+</body>
+
+</html>
