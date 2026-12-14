@@ -2466,6 +2466,31 @@
             <a class="repo-link hand" href="https://github.com/kishorekaarthik/SecureDB" target="_blank"
               rel="noopener">View the code on GitHub &rarr;</a>
           </article>
+          <article class="card wob card-wide">
+            <h3>Where Is My Train</h3>
+            <p class="k">Live Indian train running status, over WhatsApp</p>
+            <p>Send a train number and get back where the train is right now, how late it&rsquo;s running, and when
+              it reaches your station, with a little progress bar for the journey. It runs entirely on
+              Cloudflare&rsquo;s free tier, with no server to manage and no running cost.</p>
+            <ul class="detail-list">
+              <li><strong>Picks the right run.</strong> Long-distance trains often have two or three runs on the track
+                at once. Given your station, the bot reads that station&rsquo;s live board to find the run that will
+                actually reach you next, not just &ldquo;today&rsquo;s train&rdquo;.</li>
+              <li><strong>Alerts that matter.</strong> An &ldquo;about 10 min away&rdquo; message with the platform,
+                and a ping whenever the delay crosses a new 30-minute step. Alerts stop on their own once the train
+                passes your station.</li>
+              <li><strong>Built around a 500-call monthly quota.</strong> A shared 2-minute cache, a daily budget
+                counted atomically in D1 with a slice reserved for alerts, per-user limits, and a guard that stops
+                calling the moment the quota runs out.</li>
+              <li><strong>Safe webhook.</strong> Verifies Meta&rsquo;s HMAC signature, answers instantly and does the
+                work in the background, and drops repeated deliveries by message id.</li>
+              <li><strong>Tested.</strong> A pure core (parser, run selection, formatter, alert thresholds) behind thin
+                I/O, covered by 137 tests running inside the Workers runtime.</li>
+            </ul>
+            <p class="st hand">TypeScript, Cloudflare Workers, D1, Cron Triggers, WhatsApp Cloud API, Vitest</p>
+            <a class="repo-link hand" href="https://github.com/kishorekaarthik/whatsapp-where-is-my-train"
+              target="_blank" rel="noopener">View the code on GitHub &rarr;</a>
+          </article>
         </div>
       </section>
 
