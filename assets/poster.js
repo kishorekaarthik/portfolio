@@ -73,6 +73,47 @@
   var say = document.querySelector('[data-mailto]');
   if (say) say.href = 'mailto:' + ADDR + '?subject=' + encodeURIComponent(MAIL.subject) + '&body=' + encodeURIComponent(MAIL.body);
 
+  // ---------- hello intro: greetings fill the screen, colours flip, "hello, world" types, the curtain lifts ----------
+  // poster-boot.js adds .intro-on only on the first load of a visit, with motion allowed, no #hash and not framed.
+  var root = document.documentElement;
+  var COLORS = [['#5b2be0', '#b8f5d6'], ['#b8f5d6', '#2a1170'], ['#ffffff', '#5b2be0'], ['#2a1170', '#b8f5d6'], ['#5b2be0', '#ffffff'], ['#b8f5d6', '#2a1170']];
+  function playIntro() {
+    if (!root.classList.contains('intro-on')) return;
+    session.set('kk-intro', '1');
+    var box = document.getElementById('intro');
+    var words = [].slice.call(box.querySelectorAll('.w'));
+    var hw = document.getElementById('hw');
+    var timers = [], finished = false, STEP = 340, GREET = words.length - 1;
+    function T(fn, ms) { timers.push(setTimeout(fn, ms)); }
+    function show(i) {
+      words.forEach(function (w, k) { w.classList.toggle('on', k === i); });
+      box.style.background = COLORS[i][0];
+      box.style.color = COLORS[i][1];
+    }
+    function finish() {
+      if (finished) return;
+      finished = true;
+      timers.forEach(clearTimeout);
+      document.removeEventListener('keydown', finish, true);
+      document.removeEventListener('pointerdown', finish, true);
+      box.classList.add('gone');
+      setTimeout(function () { root.classList.remove('intro-on'); }, 620);
+    }
+    // Any key or click skips it.
+    document.addEventListener('keydown', finish, true);
+    document.addEventListener('pointerdown', finish, true);
+    for (var i = 0; i < GREET; i++) (function (i) { T(function () { show(i); }, 150 + i * STEP); })(i);
+    T(function () {
+      show(GREET);
+      var text = 'hello, world', n = 0;
+      (function type() {
+        hw.textContent = text.slice(0, ++n);
+        if (n < text.length) T(type, 65); else T(finish, 700);
+      })();
+    }, 150 + GREET * STEP);
+  }
+  playIntro();
+
   // ---------- links into a section (#projects, old #work, #scars...): land there again once the font has loaded ----------
   function toHash() {
     var id = decodeURIComponent(location.hash.slice(1));

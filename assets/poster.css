@@ -93,8 +93,18 @@ section, main { scroll-margin-top: var(--bar); }
 .cookie button.ghost { background: transparent; color: var(--deep); }
 .cookie button:focus-visible { outline-color: var(--violet); }
 
-/* intro overlay: styled in the intro section below; hidden unless it is playing */
+/* hello intro: only while <html> has .intro-on (set in poster-boot.js). Each greeting fills the screen. */
 .intro { display: none; }
+.intro-on .intro { position: fixed; inset: 0; z-index: 20; display: grid; place-items: center; background: var(--violet); color: var(--mint); transition: transform .6s cubic-bezier(.7, 0, .2, 1); }
+.intro-on .intro.gone { transform: translateY(-100%); }
+.intro .w { position: absolute; font-weight: 800; font-size: clamp(64px, 16vw, 240px); letter-spacing: -.04em; line-height: 1; opacity: 0; white-space: nowrap; }
+.intro .w.on { opacity: 1; }
+.intro .ta { font-family: 'Hello Tamil', sans-serif; font-weight: 500; font-size: clamp(40px, 10vw, 150px); letter-spacing: 0; }
+.intro .hi { font-family: 'Hello Devanagari', sans-serif; font-weight: 500; letter-spacing: 0; }
+.intro .jp { font-family: 'Hello JP', sans-serif; font-weight: 500; font-size: clamp(44px, 12vw, 180px); letter-spacing: 0; }
+.intro .cur { display: inline-block; width: .08em; height: .8em; background: currentColor; margin-left: .04em; vertical-align: -.05em; animation: blink 1s steps(1) infinite; }
+.intro .skip { position: absolute; bottom: 22px; font-size: 14px; opacity: .8; }
+@keyframes blink { 50% { opacity: 0; } }
 
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
