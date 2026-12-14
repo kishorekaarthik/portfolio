@@ -22,4 +22,10 @@
       r.classList.add('intro-on');
     }
   } catch (e) { }
+
+  // Safety net: if assets/poster.js failed to load, drop back to the static page
+  // (no intro overlay, nothing waiting on an animation to become visible).
+  window.addEventListener('load', function () {
+    if (!window.kkPoster) r.classList.remove('js', 'intro-on');
+  });
 })();

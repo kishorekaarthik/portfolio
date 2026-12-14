@@ -1,6 +1,7 @@
 // Poster home page behaviour: visit line, cookie note, contact link, hash landing (intro and motion follow).
 (function () {
   'use strict';
+  window.kkPoster = true;
 
   // ---------- storage that never throws (privacy modes can block it) ----------
   function safe(kind) {
@@ -115,7 +116,7 @@
   playIntro();
 
   // ---------- motion: name split, title letters, count-up (none of it with reduced motion) ----------
-  var calm = root.classList.contains('calm');
+  var calm = root.classList.contains('calm') || !root.classList.contains('js');
 
   // Wrap each line of a title in .ln and each letter in .ch; the h2 keeps its aria-label.
   function split(el) {
@@ -176,11 +177,16 @@
     if ((id === 'about' || id === 'education') && !calm) {
       // The tagline lives inside the sticky hero: go to where it is fully revealed.
       var h = document.getElementById('hero');
-      scrollTo(0, h.offsetTop + h.offsetHeight - innerHeight);
+      scrollTo({ top: h.offsetTop + h.offsetHeight - innerHeight, behavior: 'instant' });
       return;
     }
     var el = id && document.getElementById(id);
-    if (el) el.scrollIntoView({ block: 'start', behavior: 'auto' });
+    if (el) el.scrollIntoView({ block: 'start', behavior: 'instant' });
   }
-  if (location.hash && document.fonts && document.fonts.ready) document.fonts.ready.then(toHash);
+  // Run after the browser's own jump to the anchor (on load) and again once the font has settled the layout.
+  if (location.hash) {
+    var later = function () { requestAnimationFrame(toHash); };
+    if (document.readyState === 'complete') later(); else addEventListener('load', later);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(later);
+  }
 })();
