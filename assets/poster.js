@@ -65,6 +65,8 @@
         var d = Math.abs(items[j].getBoundingClientRect().left - left);
         if (d < min) { min = d; best = j; }
       }
+      // At the very end the last poster can't reach the left edge (posters are capped at 340px), so light it there.
+      if (row.scrollLeft >= row.scrollWidth - row.clientWidth - 2) best = items.length - 1;
       for (var k = 0; k < dots.children.length; k++) dots.children[k].className = k === best ? 'on' : '';
     }
     row.addEventListener('scroll', function () {
