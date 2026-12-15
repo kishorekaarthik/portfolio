@@ -114,6 +114,9 @@ section, main { scroll-margin-top: var(--bar); }
   .sheet:hover, .sheet:focus-visible { transform: translateY(-6px) rotate(-1deg); box-shadow: 0 14px 0 -4px var(--deep); }
 }
 .sheet:focus-visible { outline: 3px solid var(--white); outline-offset: 4px; }
+.dots { display: none; justify-content: center; gap: 8px; margin-top: 6px; }
+.dots i { width: 8px; height: 8px; border-radius: 50%; background: var(--mint); opacity: .35; transition: opacity .2s; }
+.dots i.on { opacity: 1; }
 
 /* phones and small tablets: a swipe row, scrollbar hidden */
 @media (max-width: 899px) {
@@ -124,6 +127,7 @@ section, main { scroll-margin-top: var(--bar); }
   .lobby::-webkit-scrollbar { display: none; }
   .lobby li { flex: 0 0 72%; max-width: 340px; scroll-snap-align: start; }
   .sheet .t { font-size: clamp(56px, 17vw, 84px); }
+  .dots { display: flex; }
 }
 .rec h2, .rec h3 { font-family: var(--display); font-weight: 400; text-transform: uppercase; font-size: clamp(44px, 5vw, 72px); letter-spacing: 0; margin: 0 0 14px; line-height: .95; color: var(--white); }
 .rec p { font-size: 17px; line-height: 1.5; margin: 0 0 8px; max-width: 32ch; }
