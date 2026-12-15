@@ -175,7 +175,7 @@
     'about --recruiter': function () { about('recruiter'); },
     ls: function () {
       out(rows([[cmdl('about'), 'pennadam → rec → job hunt'], [cmdl('education'), 'rec chennai, cgpa 7.75'], [cmdl('projects'), 'cybershield, securedb, train bot'], [cmdl('skills'), 'java, python, spring, pytorch…'],
-        [cmdl('certs'), 'fortinet ×3, aws'], [cmdl('hackathons'), 'SIH 2025 winner, 1 paper'], [cmdl('resume'), 'resume.pdf'], [cmdl('contact'), 'say hello']]) +
+        [cmdl('certs'), 'fortinet ×3, aws'], [cmdl('hackathons'), 'SIH 2025 winner, Orchestrate top 2%'], [cmdl('resume'), 'resume.pdf'], [cmdl('contact'), 'say hello']]) +
         '<p class="dim keys">use ↑ ↓ to pick, enter to open, tab to complete.</p>');
     },
     'ls -a': function () {
