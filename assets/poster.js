@@ -49,6 +49,33 @@
   }
   visitLine();
 
+  // ---------- Earned swipe row (phones): dots that follow the swipe; CSS hides them on wide screens ----------
+  function lobbyDots() {
+    var row = document.getElementById('lobby');
+    if (!row) return;
+    var items = row.children, dots = document.createElement('div'), queued = false;
+    dots.className = 'dots';
+    dots.setAttribute('aria-hidden', 'true');
+    for (var i = 0; i < items.length; i++) dots.appendChild(document.createElement('i'));
+    row.parentNode.insertBefore(dots, row.nextSibling);
+    function mark() {
+      queued = false;
+      var best = 0, left = row.getBoundingClientRect().left, min = Infinity;
+      for (var j = 0; j < items.length; j++) {
+        var d = Math.abs(items[j].getBoundingClientRect().left - left);
+        if (d < min) { min = d; best = j; }
+      }
+      // At the very end the last poster can't reach the left edge (posters are capped at 340px), so light it there.
+      if (row.scrollLeft >= row.scrollWidth - row.clientWidth - 2) best = items.length - 1;
+      for (var k = 0; k < dots.children.length; k++) dots.children[k].className = k === best ? 'on' : '';
+    }
+    row.addEventListener('scroll', function () {
+      if (!queued) { queued = true; requestAnimationFrame(mark); }
+    }, { passive: true });
+    mark();
+  }
+  lobbyDots();
+
   // ---------- cookie note: once per visitor, shared with the terminal and desk ----------
   var ck = document.getElementById('cookie');
   function closeCookie() { ck.hidden = true; store.set('kk-cookie-note', '1'); }
