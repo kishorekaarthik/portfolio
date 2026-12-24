@@ -9,7 +9,7 @@
   <meta name="description"
     content="Kishore Kaarthik S, software and security engineer: three shipped projects, certifications, hackathons and résumé.">
   <meta http-equiv="Content-Security-Policy"
-    content="default-src 'none'; script-src 'self' https://static.cloudflareinsights.com; connect-src https://cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+    content="default-src 'none'; script-src 'self' https://static.cloudflareinsights.com https://cdnjs.buymeacoffee.com; frame-src https://www.buymeacoffee.com https://buymeacoffee.com; connect-src https://cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://cdn.buymeacoffee.com; font-src 'self' https://cdn.buymeacoffee.com; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="theme-color" content="#5b2be0">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
@@ -143,6 +143,14 @@
       </ul>
     </div>
     <div class="rec-grid">
+    <div id="open-source">
+      <h2>Open source</h2>
+      <p>Merged into other people&rsquo;s projects, Dec&nbsp;2026.</p>
+      <p><a href="https://github.com/microsoft/apm/pull/7797" target="_blank" rel="noopener">Microsoft APM</a>: installs now say which instruction files were skipped.</p>
+      <p><a href="https://github.com/gy15901580825/Argus/pull/490" target="_blank" rel="noopener">Argus</a>: a red-team probe that catches AI inventing court cases.</p>
+      <p><a href="https://github.com/HarnessRouter/harnessrouter/pull/929" target="_blank" rel="noopener">HarnessRouter</a>: environments with only packages now build.</p>
+      <p>Aletheore: <a href="https://github.com/Aletheore/Aletheore/pull/2092" target="_blank" rel="noopener">tests stay out of your real config</a>, and <a href="https://github.com/Aletheore/Aletheore/pull/2054" target="_blank" rel="noopener">errors go to stderr</a>.</p>
+    </div>
     <div>
       <h2>Certified</h2>
       <p>Fortinet FCP Secure Networking, NSE 6, FCA Cybersecurity.</p>
@@ -186,7 +194,14 @@
     </div>
   </div>
 
+  <p class="coffee-say" id="coffee" role="status" hidden>This site has no bugs, only undocumented features. Coffee helps me document them.</p>
+
   <script src="assets/poster.js"></script>
+  <!-- Buy Me a Coffee button. data-message must stay empty: with a message (or without the attribute) the widget
+       sets a "visited" cookie, and this site promises zero cookies. poster.js shows the message above instead. -->
+  <script data-name="BMC-Widget" data-cfasync="false" src="https://cdnjs.buymeacoffee.com/1.0.0/widget.prod.min.js"
+    data-id="kishorekaarthik" data-description="Support me on Buy me a coffee!" data-message=""
+    data-color="#5F7FFF" data-position="Right" data-x_margin="18" data-y_margin="18"></script>
   <!-- Cloudflare Web Analytics (cookie-free visit counter) -->
   <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js"
     data-cf-beacon='{"token": "9ce459383b9947d784f12da9a5b646ab"}'></script>

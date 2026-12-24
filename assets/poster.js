@@ -78,7 +78,7 @@
 
   // ---------- cookie note: once per visitor, shared with the terminal and desk ----------
   var ck = document.getElementById('cookie');
-  function closeCookie() { ck.hidden = true; store.set('kk-cookie-note', '1'); }
+  function closeCookie() { ck.hidden = true; store.set('kk-cookie-note', '1'); coffeeSay(); }
   if (ck) {
     if (!store.get('kk-cookie-note')) ck.hidden = false;
     document.getElementById('cok').addEventListener('click', closeCookie);
@@ -91,6 +91,19 @@
       acts.firstChild.focus();
     });
   }
+
+  // ---------- coffee message: once per visit, next to the Buy Me a Coffee button ----------
+  // Waits for the button to exist, the intro to finish and the cookie note to be closed.
+  function coffeeSay() {
+    var msg = document.getElementById('coffee'), btn = document.getElementById('bmc-wbtn');
+    if (!msg || !btn || (ck && !ck.hidden) || document.documentElement.classList.contains('intro-on') || session.get('kk-coffee')) return;
+    session.set('kk-coffee', '1');
+    msg.hidden = false;
+    function hide() { msg.hidden = true; }
+    btn.addEventListener('click', hide);
+    setTimeout(hide, 7000);
+  }
+  window.addEventListener('load', coffeeSay);
 
   // ---------- contact: same pre-filled email as the terminal; the address is assembled here, not in the HTML ----------
   var ADDR = ['skishorekaarthik', 'gmail.com'].join('@');
@@ -125,7 +138,7 @@
       document.removeEventListener('keydown', finish, true);
       document.removeEventListener('pointerdown', finish, true);
       box.classList.add('gone');
-      setTimeout(function () { root.classList.remove('intro-on'); }, 620);
+      setTimeout(function () { root.classList.remove('intro-on'); coffeeSay(); }, 620);
     }
     // Any key or click skips it.
     document.addEventListener('keydown', finish, true);
