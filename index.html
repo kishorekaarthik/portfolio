@@ -68,14 +68,15 @@
       </div>
       <div class="demo" id="vault" hidden>
         <div>
-          <h3>Try to break it</h3>
-          <label class="how" for="pan">Type a made-up PAN</label>
+          <h3>Try to break in</h3>
+          <p class="how">Think of a safe that can tell when anyone has touched it.</p>
+          <label class="how" for="pan">Type a made-up ID number</label>
           <input class="pan" id="pan" value="ABCDE1234F" maxlength="10" autocomplete="off" spellcheck="false">
-          <p class="note">A small demo in your browser, using the same cipher as SecureDB. Nothing is sent anywhere.</p>
+          <p class="note">What you type stays in your browser. This small demo uses the same kind of lock as SecureDB (AES-256-GCM).</p>
         </div>
         <div>
-          <p class="how">Now it&rsquo;s encrypted. Pick any byte to change it.</p>
-          <div class="hex" id="hex" role="group" aria-label="Encrypted bytes, use the arrow keys to move"></div>
+          <p class="how">This is all a thief would see. Play the thief: change any tile.</p>
+          <div class="hex" id="hex" role="group" aria-label="Scrambled tiles, use the arrow keys to move"></div>
           <p class="verdict" id="vault-v" role="status"></p>
         </div>
       </div>
@@ -97,14 +98,15 @@
       <div class="demo sq" id="sq" hidden>
         <div>
           <h3>Try to lose a file</h3>
-          <p class="how">Start the scan, then kill workers while they hold a file.</p>
-          <button class="act" type="button" id="sq-go">Start the scan</button>
-          <label class="ck"><input type="checkbox" id="sq-off"> Switch off recovery</label>
-          <p class="note">A simplified simulation in your browser, sped up. The real tests killed real processes.</p>
+          <p class="how">Four computers check 40 files for viruses. Switch one off while it&rsquo;s busy and see what happens to its file.</p>
+          <button class="act" type="button" id="sq-go">Start checking</button>
+          <label class="ck"><input type="checkbox" id="sq-off"> Remove the safety net</label>
+          <p class="note">A simplified, sped-up version. In the real tests, real programs were shut down mid-job.</p>
         </div>
         <div>
-          <div class="wk" id="sq-w" role="group" aria-label="Workers"></div>
+          <div class="wk" id="sq-w" role="group" aria-label="Computers"></div>
           <div class="files" id="sq-f" aria-hidden="true"></div>
+          <ul class="key" aria-hidden="true"><li><i></i>Waiting</li><li><i class="run"></i>Being checked</li><li><i class="done"></i>Checked</li><li><i class="stuck"></i>Dropped</li><li><i class="lost"></i>Lost</li></ul>
           <p class="verdict" id="sq-v" role="status"></p>
         </div>
       </div>
@@ -126,19 +128,28 @@
       </div>
       <div class="demo" id="cp" hidden>
         <div>
-          <h3>Try a clue</h3>
+          <h3>Name the attack</h3>
+          <p class="how">Something looks wrong at a company. Pick a clue and see if the Copilot knows what happened.</p>
           <div class="clues" id="cp-c" role="group" aria-label="Pick a clue"></div>
-          <p class="note">Real test questions with their saved answers: three where it beat plain search, and one it missed.</p>
-          <a class="act" href="https://attack-copilot.streamlit.app" target="_blank" rel="noopener">Ask it your own question</a>
-          <p class="note">The live app can take about 30 seconds to wake up.</p>
         </div>
         <div>
           <p class="clue-q" id="cp-q"></p>
-          <div class="vs">
-            <div><h4>Plain search</h4><ol id="cp-a"></ol></div>
-            <div><h4>ATT&amp;CK Copilot</h4><ol id="cp-b"></ol></div>
-          </div>
           <p class="verdict" id="cp-v" role="status"></p>
+          <div class="vs">
+            <div><h4>Ordinary search</h4><p id="cp-as"></p></div>
+            <div><h4>ATT&amp;CK Copilot</h4><p id="cp-bs"></p></div>
+          </div>
+          <details class="tech">
+            <summary>Show the technical version</summary>
+            <p id="cp-o"></p>
+            <div class="vs">
+              <div><h4>Search, top five</h4><ol id="cp-a"></ol></div>
+              <div><h4>Copilot, top five</h4><ol id="cp-b"></ol></div>
+            </div>
+          </details>
+          <p class="note">These are saved answers from its real test, with the clues put in plain words. I picked three it got right and one it missed.</p>
+          <a class="act" href="https://attack-copilot.streamlit.app" target="_blank" rel="noopener">Ask it your own question</a>
+          <p class="note">The live app can take about 30 seconds to wake up.</p>
         </div>
       </div>
     </section>

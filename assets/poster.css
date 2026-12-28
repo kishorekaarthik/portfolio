@@ -106,16 +106,25 @@ section, main { scroll-margin-top: var(--bar); }
 .wk button.dead { background: transparent; box-shadow: inset 0 0 0 2px var(--violet); }
 .files { display: grid; grid-template-columns: repeat(20, 1fr); gap: 4px; }
 .files i { height: 26px; box-shadow: inset 0 0 0 2px var(--violet); }
-.files .run { background: var(--violet); }
-.files .stuck { background: var(--white); }
-.files .done { background: var(--mint); box-shadow: none; }
-.files .lost { box-shadow: none; background: linear-gradient(135deg, var(--white) 42%, var(--deep) 42% 58%, var(--white) 58%); }
+.files .run, .key .run { background: var(--violet); }
+.files .stuck, .key .stuck { background: var(--white); }
+.files .done, .key .done { background: var(--mint); box-shadow: none; }
+.files .lost, .key .lost { box-shadow: none; background: linear-gradient(135deg, var(--white) 42%, var(--deep) 42% 58%, var(--white) 58%); }
+.demo .key { list-style: none; margin: 14px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 15px; }
+.proj .key li + li { margin-top: 0; }
+.key li { display: flex; align-items: center; gap: 7px; }
+.key i { width: 20px; height: 16px; box-shadow: inset 0 0 0 2px var(--violet); }
 .clues { display: grid; gap: 6px; }
 .clues button { padding: 13px 14px; text-align: left; background: var(--deep); color: var(--mint); font: 600 17px/1.2 var(--body); }
 .clues button:hover, .clues button[aria-pressed=true] { background: var(--mint); color: var(--deep); }
 .clue-q { margin: 0 0 22px; min-height: 3.9em; max-width: 46ch; font-size: clamp(19px, 1.7vw, 25px); line-height: 1.3; font-weight: 600; color: var(--white); }
 .vs { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 28px; }
 .vs h4 { margin: 0 0 8px; font-family: var(--display); font-weight: 400; text-transform: uppercase; font-size: 24px; line-height: 1.1; color: var(--white); }
+.vs p { margin: 0; font-size: 17px; line-height: 1.4; }
+.tech { margin: 20px 0; font-size: 16px; line-height: 1.45; }
+.tech summary { display: inline-block; padding: 8px 0; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+.tech summary:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
+.tech > p { margin: 8px 0 18px; max-width: 60ch; }
 .vs ol { list-style: none; margin: 0; padding: 0; }
 .vs li { padding: 7px 10px; margin-bottom: 3px; font-size: 16px; line-height: 1.3; background: var(--deep); }
 .vs li.ok { background: var(--mint); color: var(--deep); font-weight: 600; }

@@ -28,7 +28,7 @@
         var h = ('0' + data[i].toString(16)).slice(-2), bad = data[i] !== original[i];
         b.textContent = h;
         b.className = bad ? 'bad' : '';
-        b.setAttribute('aria-label', 'Byte ' + (i + 1) + ', ' + h + (bad ? ', changed' : ''));
+        b.setAttribute('aria-label', 'Tile ' + (i + 1) + ', ' + h + (bad ? ', changed' : ''));
       });
     }
     function flip(i) {
@@ -36,9 +36,9 @@
       paint();
       var n = run;
       crypto.subtle.decrypt({ name: 'AES-GCM', iv: iv }, key, data).then(function () {
-        if (n === run) say(out, 'Restored', 'Every byte is back, so it opens again.');
+        if (n === run) say(out, 'Safe again', 'Everything is back the way it was, so it opens for its owner.');
       }, function () {
-        if (n === run) say(out, 'Tampering caught', 'It refuses to open. Pick the changed byte again to put it back.');
+        if (n === run) say(out, 'Caught you', 'One tiny change, and the safe knows. It won’t open. Pick that tile again to put it back.');
       });
     }
     function encrypt() {
@@ -53,7 +53,7 @@
           button(hex, function () { focusByte(i); flip(i); }).tabIndex = i ? -1 : 0;
         })(i);
         paint();
-        say(out, 'Locked', 'Only the right key can read this.');
+        say(out, 'Locked', 'Your number is scrambled. Only the owner’s key can turn it back.');
       });
     }
     // One tab stop for the whole grid; arrow keys move inside it.
@@ -93,8 +93,8 @@
       files.forEach(function (f, i) { fBox.children[i].className = f.state; });
       workers.forEach(function (w, i) {
         var b = wBox.children[i], dead = !!timer && w.up > now, busy = !!timer && !dead && w.file >= 0;
-        var text = !timer ? (count('done') ? 'finished' : 'ready') : dead ? 'dead, restarting' : busy ? 'scanning file ' + (w.file + 1) : 'idle';
-        var html = '<b>Worker ' + (i + 1) + '</b>' + text + (busy ? '<br>Kill it' : '');
+        var text = !timer ? (count('done') ? 'finished' : 'ready') : dead ? 'off, restarting' : busy ? 'checking file ' + (w.file + 1) : 'idle';
+        var html = '<b>Computer ' + (i + 1) + '</b>' + text + (busy ? '<br>Switch it off' : '');
         if (b.innerHTML !== html) b.innerHTML = html;
         b.className = dead ? 'dead' : '';
         b.setAttribute('aria-disabled', String(!busy));
@@ -109,9 +109,9 @@
       f.lease = now + LEASE;
       w.file = -1;
       w.up = now + DOWN;
-      say(out, 'Worker ' + (i + 1) + ' killed', off.checked
-        ? 'File ' + n + ' is gone. Nobody knows it was never finished.'
-        : 'File ' + n + ' is on hold. When its lease runs out, another worker takes it.');
+      say(out, 'Computer ' + (i + 1) + ' is off', off.checked
+        ? 'It was checking file ' + n + '. With no safety net, that file is forgotten.'
+        : 'It dropped file ' + n + '. Give it a moment and another computer will pick it up.');
       paint();
     }
     function step() {
@@ -138,9 +138,9 @@
       go.textContent = 'Run it again';
       var lost = count('lost');
       say(out, lost + (lost === 1 ? ' file lost' : ' files lost'),
-        lost ? 'That is what happens without recovery. Switch it back on and try again.'
-          : kills ? 'You killed ' + kills + (kills === 1 ? ' worker' : ' workers') + ' and every file still got scanned.'
-            : 'You didn’t kill anyone. Go on, run it again.');
+        lost ? 'Nobody would know they were never checked. Put the safety net back and try again.'
+          : kills ? 'You switched off a computer ' + (kills === 1 ? 'once' : kills + ' times') + ', and every file still got checked.'
+            : 'You didn’t switch anything off. Go on, run it again.');
     }
     go.addEventListener('click', function () {
       clearInterval(timer);
@@ -149,32 +149,44 @@
       timer = setInterval(step, 100);
       off.disabled = true;
       go.textContent = 'Start over';
-      say(out, 'Scanning', 'Kill a worker while it holds a file.');
+      say(out, 'Checking', 'Now switch a computer off while it’s busy.');
       step();
     });
     reset();
     for (var i = 0; i < WORKERS; i++) (function (i) { button(wBox, function () { kill(i); }); })(i);
     for (i = 0; i < FILES; i++) fBox.appendChild(document.createElement('i'));
-    say(out, 'Ready', FILES + ' files, ' + WORKERS + ' workers.');
+    say(out, 'Ready', FILES + ' files are waiting.');
     paint();
     box.hidden = false;
   })();
 
   // ---------- ATT&CK Copilot: saved results from the held-out test (attack-rag-eval/results), not live answers ----------
   var CLUES = [
-    { label: "Locked files", q: "Users find their files renamed with an unfamiliar extension and unopenable, with a note in every folder demanding payment for the key.",
+    { label: "Files that won’t open",
+      clue: "Everyone’s files suddenly have strange names and won’t open. Every folder has a note asking for money.",
+      name: "Ransomware", why: "Criminals locked the files and want money to unlock them.",
+      q: "Users find their files renamed with an unfamiliar extension and unopenable, with a note in every folder demanding payment for the key.",
       right: ["T1486", "Data Encrypted for Impact"],
       plain: [["T1036.007", "Double File Extension"], ["T1036.002", "Right-to-Left Override"], ["T1546.001", "Change Default File Association"], ["T1204.002", "Malicious File"], ["T1036.008", "Masquerade File Type"]],
       copilot: [["T1486", "Data Encrypted for Impact"], ["T1036.007", "Double File Extension"], ["T1036.008", "Masquerade File Type"], ["T1036.006", "Space after Filename"], ["T1036.002", "Right-to-Left Override"]] },
-    { label: "40 GB leaves overnight", q: "Forty gigabytes leave the network overnight to a personal account on a consumer file-syncing service, uploaded with a command-line sync tool.",
+    { label: "A huge upload at night",
+      clue: "Overnight, a huge pile of company files was copied to someone’s personal cloud storage.",
+      name: "Stolen files", why: "Someone sneaked the company’s data out to a cloud account.",
+      q: "Forty gigabytes leave the network overnight to a personal account on a consumer file-syncing service, uploaded with a command-line sync tool.",
       right: ["T1567.002", "Exfiltration to Cloud Storage"],
       plain: [["T1039", "Data from Network Shared Drive"], ["T1030", "Data Transfer Size Limits"], ["T1091", "Replication Through Removable Media"], ["T1071.002", "File Transfer Protocols"], ["T1105", "Ingress Tool Transfer"]],
       copilot: [["T1567.002", "Exfiltration to Cloud Storage"], ["T1537", "Transfer Data to Cloud Account"], ["T1105", "Ingress Tool Transfer"], ["T1030", "Data Transfer Size Limits"], ["T1074.002", "Remote Data Staging"]] },
-    { label: "A strange VPN request", q: "Attackers send a crafted request to the company's internet-facing VPN portal, triggering an unpatched flaw that gives them a shell on the appliance.",
+    { label: "A break-in with no password",
+      clue: "Someone sent an odd request to the company’s login page and got inside, using a bug nobody had fixed.",
+      name: "A break-in through a bug", why: "The attacker got in through a flaw in a page anyone on the internet can reach.",
+      q: "Attackers send a crafted request to the company's internet-facing VPN portal, triggering an unpatched flaw that gives them a shell on the appliance.",
       right: ["T1190", "Exploit Public-Facing Application"],
       plain: [["T1056.003", "Web Portal Capture"], ["T1584.008", "Network Devices"], ["T1195.003", "Compromise Hardware Supply Chain"], ["T1189", "Drive-by Compromise"], ["T1584", "Compromise Infrastructure"]],
       copilot: [["T1190", "Exploit Public-Facing Application"], ["T1133", "External Remote Services"], ["T1505.003", "Web Shell"], ["T1078", "Valid Accounts"], ["T1584", "Compromise Infrastructure"]] },
-    { label: "Antivirus switched off", q: "Before deploying the payload, the attacker stops the endpoint protection agent's service and switches off real-time monitoring through a registry change.",
+    { label: "The antivirus went quiet",
+      clue: "Just before the attack, someone switched off the computer’s antivirus.",
+      name: "Alarms switched off", why: "The attacker disabled the protection first, so nothing would warn anyone.",
+      q: "Before deploying the payload, the attacker stops the endpoint protection agent's service and switches off real-time monitoring through a registry change.",
       right: ["T1685", "Disable or Modify Tools"],
       plain: [["T1569.002", "Service Execution"], ["T1027.009", "Embedded Payloads"], ["T1211", "Exploitation for Stealth"], ["T1622", "Debugger Evasion"], ["T1489", "Service Stop"]],
       copilot: [["T1687", "Exploitation for Defense Impairment"], ["T1489", "Service Stop"], ["T1112", "Modify Registry"], ["T1569.002", "Service Execution"], ["T1574.011", "Services Registry Permissions Weakness"]] }
@@ -191,15 +203,19 @@
         ol.appendChild(li);
       });
     }
+    function verdict(items, right) {
+      var at = items.map(function (x) { return x[0]; }).indexOf(right[0]);
+      return at === 0 ? 'Got it on the first guess.' : at > 0 ? 'Got it on guess ' + (at + 1) + '.' : 'Missed it. Five guesses, none right.';
+    }
     function pick(c, btn) {
       [].forEach.call($('cp-c').children, function (b) { b.setAttribute('aria-pressed', String(b === btn)); });
-      $('cp-q').textContent = c.q;
+      $('cp-q').textContent = c.clue;
+      $('cp-o').textContent = 'The exact test question: “' + c.q + '” The right answer in MITRE’s list: ' + c.right[1] + ' (' + c.right[0] + ').';
       list($('cp-a'), c.plain, c.right);
       list($('cp-b'), c.copilot, c.right);
-      var hit = c.copilot[0][0] === c.right[0], answer = 'Right answer: ' + c.right[1] + ' (' + c.right[0] + '). ';
-      say($('cp-v'), hit ? 'Found it' : 'Missed it', answer + (hit
-        ? 'Copilot put it first. Plain search didn’t have it in its top five.'
-        : 'Neither had it in the top five.'));
+      say($('cp-v'), c.name, c.why);
+      $('cp-as').textContent = verdict(c.plain, c.right);
+      $('cp-bs').textContent = verdict(c.copilot, c.right);
     }
     CLUES.forEach(function (c) {
       var b = button($('cp-c'), function () { pick(c, b); });
