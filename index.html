@@ -7,7 +7,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Kishore Kaarthik S, software and security engineer</title>
   <meta name="description"
-    content="Kishore Kaarthik S, software and security engineer: three shipped projects, certifications, hackathons and résumé.">
+    content="Kishore Kaarthik S, software and security engineer, open to full-time roles. Projects you can try, open source, certifications and résumé.">
   <meta http-equiv="Content-Security-Policy"
     content="default-src 'none'; script-src 'self' https://static.cloudflareinsights.com https://cdnjs.buymeacoffee.com; frame-src https://www.buymeacoffee.com https://buymeacoffee.com; connect-src https://cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://cdn.buymeacoffee.com; font-src 'self' https://cdn.buymeacoffee.com; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
   <meta name="referrer" content="strict-origin-when-cross-origin">
@@ -33,12 +33,13 @@
 
   <header class="strip">
     <a class="me" href="#hero">Kishore Kaarthik S</a>
-    <nav aria-label="Sections"><a href="#projects">Work</a><a href="#record">Record</a><a href="#contact">Say hi</a></nav>
+    <nav aria-label="Sections"><a href="#projects">Work</a><a href="#record">Record</a><a class="cv" href="assets/kishore_kaarthik_general_resume.pdf" download>Résumé</a><a href="#contact">Say hi</a></nav>
   </header>
 
   <section class="hero" id="hero" aria-label="Intro">
     <div class="hero-stick">
       <h1 class="name"><span class="n1" id="n1">KISHORE</span> <span class="n2" id="n2">KAARTHIK</span></h1>
+      <p class="role" id="role"><b>Builds things you can try.</b> Software and security engineer, open to full-time roles.</p>
       <div class="tag" id="tag">
         <span class="anchor" id="about"></span><span class="anchor" id="education"></span>
         <p>I build software that keeps data safe, and I read every line of AI code before it runs.</p>
@@ -65,40 +66,110 @@
         </ul>
         <p class="big">410+<span>automated tests against a real database</span></p>
       </div>
+      <div class="demo" id="vault" hidden>
+        <div>
+          <h3>Try to break it</h3>
+          <label class="how" for="pan">Type a made-up PAN</label>
+          <input class="pan" id="pan" value="ABCDE1234F" maxlength="10" autocomplete="off" spellcheck="false">
+          <p class="note">A small demo in your browser, using the same cipher as SecureDB. Nothing is sent anywhere.</p>
+        </div>
+        <div>
+          <p class="how">Now it&rsquo;s encrypted. Pick any byte to change it.</p>
+          <div class="hex" id="hex" role="group" aria-label="Encrypted bytes, use the arrow keys to move"></div>
+          <p class="verdict" id="vault-v" role="status"></p>
+        </div>
+      </div>
     </section>
 
     <section class="proj">
-      <h2 aria-label="CyberShield">Cyber<br>Shield</h2>
+      <h2 aria-label="Scan Queue">Scan<br>Queue</h2>
       <div class="cols">
-        <p class="lede">Catches cyberbullying before it gets posted, not after. A research model and a Chrome
-          extension.</p>
+        <p class="lede">Scans uploaded files for malware and never loses one, even when its servers are killed mid-job.</p>
         <ul>
-          <li>DistilBERT reads the text, ResNet-18 the image, an emoji embedding the subtext.</li>
-          <li>Rewrites hostile posts into civil ones as you type.</li>
-          <li>Backed by a co-authored research paper.</li>
-          <li class="stack">PyTorch, Flask, Chrome MV3 &middot; <a href="https://github.com/kishorekaarthik/Cybershield"
+          <li>Every malicious file raised exactly one alert. None missing, none doubled.</li>
+          <li>A test harness kills workers, freezes them and restarts the receiver while real work runs.</li>
+          <li>Each safety mechanism was switched off in turn to measure what breaks without it.</li>
+          <li class="stack">Java, Spring Boot, PostgreSQL &middot; <a href="https://github.com/kishorekaarthik/scan-queue"
               target="_blank" rel="noopener">Code</a></li>
         </ul>
-        <p class="big">6<span>kinds of abuse it tells apart</span></p>
+        <p class="big">0<span>files lost out of 100,000, with workers killed 518 times</span></p>
+      </div>
+      <div class="demo sq" id="sq" hidden>
+        <div>
+          <h3>Try to lose a file</h3>
+          <p class="how">Start the scan, then kill workers while they hold a file.</p>
+          <button class="act" type="button" id="sq-go">Start the scan</button>
+          <label class="ck"><input type="checkbox" id="sq-off"> Switch off recovery</label>
+          <p class="note">A simplified simulation in your browser, sped up. The real tests killed real processes.</p>
+        </div>
+        <div>
+          <div class="wk" id="sq-w" role="group" aria-label="Workers"></div>
+          <div class="files" id="sq-f" aria-hidden="true"></div>
+          <p class="verdict" id="sq-v" role="status"></p>
+        </div>
       </div>
     </section>
 
     <section class="proj">
-      <h2 aria-label="Where Is My Train">Where Is<br>My Train</h2>
+      <h2 aria-label="ATT&amp;CK Copilot">ATT&amp;CK<br>Copilot</h2>
       <div class="cols">
-        <p class="lede">Send a train number on WhatsApp, get back where it is, how late it is, and your platform.</p>
+        <p class="lede">Describe something odd on a computer and it names the attack technique, using MITRE&rsquo;s own database.</p>
         <ul>
-          <li>Finds the run that actually reaches your station, not just today&rsquo;s.</li>
-          <li>&ldquo;About 10 min away&rdquo; and delay alerts.</li>
-          <li>Runs free on Cloudflare Workers and D1.</li>
-          <li class="stack">TypeScript, Cloudflare &middot; <a
-              href="https://github.com/kishorekaarthik/whatsapp-where-is-my-train" target="_blank"
-              rel="noopener">Code</a></li>
+          <li>Answers only from retrieved passages, and cites the technique ID.</li>
+          <li>Plain search got 55 of the same 100 questions.</li>
+          <li>Those 100 were kept aside until the end, so it couldn&rsquo;t be tuned to them.</li>
+          <li class="stack">Python, ChromaDB, Gemini &middot; <a href="https://attack-copilot.streamlit.app" target="_blank"
+              rel="noopener">Live app</a> &middot; <a href="https://github.com/kishorekaarthik/attack-rag-eval"
+              target="_blank" rel="noopener">Code</a></li>
         </ul>
-        <p class="big">500<span>API calls a month, and it fits</span></p>
+        <p class="big">73/100<span>unseen questions with the right technique in its top five</span></p>
+      </div>
+      <div class="demo" id="cp" hidden>
+        <div>
+          <h3>Try a clue</h3>
+          <div class="clues" id="cp-c" role="group" aria-label="Pick a clue"></div>
+          <p class="note">Real test questions with their saved answers: three where it beat plain search, and one it missed.</p>
+          <a class="act" href="https://attack-copilot.streamlit.app" target="_blank" rel="noopener">Ask it your own question</a>
+          <p class="note">The live app can take about 30 seconds to wake up.</p>
+        </div>
+        <div>
+          <p class="clue-q" id="cp-q"></p>
+          <div class="vs">
+            <div><h4>Plain search</h4><ol id="cp-a"></ol></div>
+            <div><h4>ATT&amp;CK Copilot</h4><ol id="cp-b"></ol></div>
+          </div>
+          <p class="verdict" id="cp-v" role="status"></p>
+        </div>
       </div>
     </section>
+
+    <section class="also" aria-labelledby="also-h">
+      <h2 id="also-h">Also built</h2>
+      <ul>
+        <li><h3>CyberShield</h3><p>Catches cyberbullying before it gets posted. A research model, a Chrome extension and a co-authored paper.</p>
+          <a href="https://github.com/kishorekaarthik/Cybershield" target="_blank" rel="noopener" aria-label="Code for CyberShield">Code</a></li>
+        <li><h3>Where Is My Train</h3><p>Send a train number on WhatsApp, get back where it is, how late it is, and your platform.</p>
+          <a href="https://github.com/kishorekaarthik/whatsapp-where-is-my-train" target="_blank" rel="noopener" aria-label="Code for Where Is My Train">Code</a></li>
+        <li><h3>Padi</h3><p>Helps Tamil speakers practise reading with the signs around them. It speaks, listens, and goes quiet as you learn.</p>
+          <a href="https://github.com/kishorekaarthik/padi" target="_blank" rel="noopener" aria-label="Code for Padi">Code</a></li>
+        <li><h3>Quickhand</h3><p>Controls Windows by voice. Its first action came 2.9 times faster than a screenshot loop on the same model, tested in Calculator.</p>
+          <a href="https://github.com/kishorekaarthik/quickhand" target="_blank" rel="noopener" aria-label="Code for Quickhand">Code</a></li>
+      </ul>
+    </section>
   </main>
+
+  <section class="merged" id="open-source" aria-labelledby="merged-h">
+    <h2 id="merged-h">Merged into Microsoft&nbsp;APM</h2>
+    <div class="m-grid">
+      <p class="m-lead">Installs now say which instruction files were skipped. <a
+          href="https://github.com/microsoft/apm/pull/7797" target="_blank" rel="noopener">See the pull request</a></p>
+      <ul>
+        <li><a href="https://github.com/gy15901580825/Argus/pull/490" target="_blank" rel="noopener">Argus</a>: a red-team probe that catches AI inventing court cases.</li>
+        <li><a href="https://github.com/HarnessRouter/harnessrouter/pull/929" target="_blank" rel="noopener">HarnessRouter</a>: environments with only packages now build.</li>
+        <li>Aletheore: <a href="https://github.com/Aletheore/Aletheore/pull/2092" target="_blank" rel="noopener">tests stay out of your real config</a>, and <a href="https://github.com/Aletheore/Aletheore/pull/2054" target="_blank" rel="noopener">errors go to stderr</a>.</li>
+      </ul>
+    </div>
+  </section>
 
   <section class="rec" id="record" aria-label="Record">
     <span class="anchor" id="scars"></span><span class="anchor" id="hackathons"></span><span class="anchor"
@@ -143,14 +214,6 @@
       </ul>
     </div>
     <div class="rec-grid">
-    <div id="open-source">
-      <h2>Open source</h2>
-      <p>Merged into other people&rsquo;s projects, Dec&nbsp;2026.</p>
-      <p><a href="https://github.com/microsoft/apm/pull/7797" target="_blank" rel="noopener">Microsoft APM</a>: installs now say which instruction files were skipped.</p>
-      <p><a href="https://github.com/gy15901580825/Argus/pull/490" target="_blank" rel="noopener">Argus</a>: a red-team probe that catches AI inventing court cases.</p>
-      <p><a href="https://github.com/HarnessRouter/harnessrouter/pull/929" target="_blank" rel="noopener">HarnessRouter</a>: environments with only packages now build.</p>
-      <p>Aletheore: <a href="https://github.com/Aletheore/Aletheore/pull/2092" target="_blank" rel="noopener">tests stay out of your real config</a>, and <a href="https://github.com/Aletheore/Aletheore/pull/2054" target="_blank" rel="noopener">errors go to stderr</a>.</p>
-    </div>
     <div>
       <h2>Certified</h2>
       <p>Fortinet FCP Secure Networking, NSE 6, FCA Cybersecurity.</p>
@@ -197,6 +260,7 @@
   <p class="coffee-say" id="coffee" role="status" hidden>This site has no bugs, only undocumented features. Coffee helps me document them.</p>
 
   <script src="assets/poster.js"></script>
+  <script src="assets/poster-demos.js"></script>
   <!-- Buy Me a Coffee button. data-message must stay empty: with a message (or without the attribute) the widget
        sets a "visited" cookie, and this site promises zero cookies. poster.js shows the message above instead. -->
   <script data-name="BMC-Widget" data-cfasync="false" src="https://cdnjs.buymeacoffee.com/1.0.0/widget.prod.min.js"

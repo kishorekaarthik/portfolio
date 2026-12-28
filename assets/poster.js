@@ -163,8 +163,8 @@
     var i = 0;
     if (!el.hasAttribute('aria-label')) el.setAttribute('aria-label', el.textContent.replace(/\s+/g, ' ').trim());
     el.innerHTML = el.innerHTML.split(/<br\s*\/?>/i).map(function (line) {
-      return '<span class="ln" aria-hidden="true">' + line.trim().split('').map(function (c) {
-        return '<span class="ch" style="--i:' + (i++) + '">' + (c === ' ' ? '&nbsp;' : c) + '</span>';
+      return '<span class="ln" aria-hidden="true">' + line.trim().replace(/&amp;/g, '&').split('').map(function (c) {
+        return '<span class="ch" style="--i:' + (i++) + '">' + (c === ' ' ? '&nbsp;' : c === '&' ? '&amp;' : c) + '</span>';
       }).join('') + '</span>';
     }).join('<br>');
   }
@@ -190,11 +190,11 @@
         if (big) countUp(big);
         io.unobserve(e.target);
       });
-    }, { threshold: .25 });
+    }, { rootMargin: '0px 0px -25% 0px' }); // not a share of the section: some are taller than a phone held sideways
     projs.forEach(function (s) { io.observe(s); });
 
     // Hero: scroll-linked, eased (smoothstep); KISHORE goes left, KAARTHIK right, the tagline fades in.
-    var hero = document.getElementById('hero'), n1 = document.getElementById('n1'), n2 = document.getElementById('n2'), tag = document.getElementById('tag');
+    var hero = document.getElementById('hero'), n1 = document.getElementById('n1'), n2 = document.getElementById('n2'), tag = document.getElementById('tag'), role = document.getElementById('role');
     var queued = false;
     function heroFrame() {
       queued = false;
@@ -203,6 +203,7 @@
       var e = t * t * (3 - 2 * t);
       n1.style.transform = 'translateX(' + (-e * 110) + 'vw)';
       n2.style.transform = 'translateX(' + (e * 110) + 'vw)';
+      role.style.opacity = Math.max(0, 1 - t / .3);
       tag.style.opacity = Math.min(1, Math.max(0, (t - .35) / .4));
       tag.style.pointerEvents = t > .6 ? 'auto' : 'none';
     }
