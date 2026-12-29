@@ -23,6 +23,15 @@ body {
 }
 .kk-framed body { visibility: hidden; }
 
+/* page scrollbar: a slim mint thumb on the poster's violet, no arrows. Firefox only knows the standard properties. */
+html::-webkit-scrollbar { width: 12px; }
+html::-webkit-scrollbar-track { background: var(--violet); }
+html::-webkit-scrollbar-thumb { background: var(--mint); border: 3px solid var(--violet); border-radius: 6px; }
+html::-webkit-scrollbar-thumb:hover { background: var(--white); }
+@supports not selector(::-webkit-scrollbar) {
+  html { scrollbar-width: thin; scrollbar-color: var(--mint) var(--violet); }
+}
+
 a { color: inherit; text-decoration-thickness: 2px; text-underline-offset: 4px; }
 a:focus-visible, button:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
 #open-source { scroll-margin-top: calc(var(--bar) + 20px); }
